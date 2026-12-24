@@ -1,0 +1,36 @@
+# Agentic Mail: Next.js UI + Python agent.
+#   Local:  docker compose up -d --build            -> http://localhost:3000
+#   VM (behind the file-vault Caddy): see README "Deploy with Docker"
+#           docker compose -f docker-compose.yml -f docker-compose.vm.yml up -d --build
+#
+# Secrets come from agent/.env and ui/.env.local (same files as local dev).
+# PUBLIC_URL (root .env) is the address users open; it drives NextAuth and CORS.
+
+services:
+  agent:
+    build: ./agent
+    env_file: ./agent/.env
+    environment:
+      FRONTEND_URL: ${PUBLIC_URL:-http://localhost:3000}
+    # Not published: only the UI talks to it, over the internal network.
+    networks: [internal]
+    restart: unless-stopped
+    mem_limit: 512m
+
+  ui:
+    build: ./ui
+    env_file: ./ui/.env.local
+    environment:
+      NEXTAUTH_URL: ${PUBLIC_URL:-http://localhost:3000}
+      AGENT_BACKEND_URL: http://agent:8000
+    depends_on:
+      agent: {condition: service_healthy}
+    ports:
+      # 127.0.0.1 by default; on the VM Caddy reaches the container directly.
+      - "${UI_BIND:-127.0.0.1}:${UI_PORT:-3000}:3000"
+    networks: [internal]
+    restart: unless-stopped
+    mem_limit: 768m
+
+networks:
+  internal: {}

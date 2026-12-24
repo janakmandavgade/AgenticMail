@@ -1,0 +1,16 @@
+# VM override: put the UI on file-vault's Caddy network ("filevault_edge") so
+# Caddy can proxy https://agentic-mail.janakmandavgade.dedyn.io -> agentic-mail-ui:3000.
+# The file-vault stack must be up first (it creates the network).
+# The host port stays loopback-only (UI_BIND/UI_PORT in .env, 127.0.0.1:3200 on the VM)
+# for health checks; public traffic goes through Caddy.
+services:
+  ui:
+    networks:
+      internal: {}
+      edge:
+        aliases: [agentic-mail-ui]
+
+networks:
+  edge:
+    name: filevault_edge
+    external: true

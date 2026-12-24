@@ -1,0 +1,17 @@
+# Copy into the file-vault repo on the VM:
+#   cp deploy/caddy/agentic-mail.caddy ~/filevault/deploy/caddy/sites/agentic-mail.caddy
+# Edit the hostname, then reload Caddy:
+#   cd ~/filevault && docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile
+# Needs a DNS A record for the hostname pointing at the VM.
+agentic-mail.janakmandavgade.dedyn.io {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+	reverse_proxy agentic-mail-ui:3000 {
+		transport http {
+			# Agent turns (LLM + Gmail calls) can take a while.
+			read_timeout 3m
+		}
+	}
+}

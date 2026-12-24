@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Keep Copilot chat input readable in both light and dark system themes. */
+.mail-agent-panel input,
+.mail-agent-panel textarea,
+.mail-agent-panel [contenteditable="true"] {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  caret-color: #111827 !important;
+}
+
+.mail-agent-panel input::placeholder,
+.mail-agent-panel textarea::placeholder,
+.mail-agent-panel [contenteditable="true"]::placeholder {
+  color: #6b7280 !important;
+}

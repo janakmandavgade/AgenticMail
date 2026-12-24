@@ -1,0 +1,32 @@
+.env
+Janak*
+
+# old per-folder git history
+backup/
+
+# env files
+.env.*
+!.env.example
+
+# local tooling
+.codegraph/
+.claude/settings.local.json
+.claude/skills/
+
+# build output, deps, logs
+node_modules/
+.next/
+__pycache__/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.agents
+GEMINI.md
+.mcp.json
+
+
+skills-lock.json
